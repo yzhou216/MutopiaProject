@@ -72,5 +72,5 @@ qBeam = {
   \layout {
     indent = 2\cm
   }
-  \midi { \context { \Score tempoWholesPerMinute = #(ly:make-moment 80 4) } }
+  \midi { \tempo 4 = 80 }
 }

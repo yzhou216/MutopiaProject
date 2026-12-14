@@ -24,7 +24,7 @@ The original was in A; I dropped it a tone for easier congregational singing.
 Also I've halved time values from the original.
 %}
 
-\version "2.4.0"
+\version "2.26.0"
 
 global= {
   \time 4/4
