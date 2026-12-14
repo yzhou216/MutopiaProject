@@ -16,6 +16,7 @@
              (haunt html)
              (haunt site)
              (ice-9 format)
+             (ice-9 match)
              (json)
              (srfi srfi-1)
              (srfi srfi-26)
@@ -229,8 +230,11 @@
     (sort (hash-map->list cons table)
           (lambda (a b) (string-ci<? (car a) (car b))))))
 
-;; Builder of an index of the groups and of one page per group
-(define (index-pages dir heading groups label group-url)
+;; Builder of an index of the groups and of one page per group.  DESCRIBE
+;; gives the description of a group as a list of nodes, which its page
+;; shows above its pieces, or #f.
+(define* (index-pages dir heading groups label group-url
+                      #:optional (describe (const #f)))
   (lambda (site posts)
     (cons (page (string-append dir "/index.html") heading
                 `((h1 ,heading)
@@ -242,18 +246,34 @@
                                           " " ,(length (cdr group)))))
                              groups))))
           (map (lambda (group)
-                 (page (string-append (substring (group-url (car group))
-                                                 (string-length site-path))
-                                      "index.html")
-                       (label (car group))
-                       `((h1 ,(label (car group)))
-                         (ul (@ (class "pieces")) ,@(map piece-link (cdr group))))))
+                 (let ((description (describe (car group))))
+                   (page (string-append (substring (group-url (car group))
+                                                   (string-length site-path))
+                                        "index.html")
+                         (label (car group))
+                         `((h1 ,(label (car group)))
+                           ,@(if description
+                                 `((div (@ (class "description")) ,@description)
+                                   (h2 "Pieces"))
+                                 '())
+                           (ul (@ (class "pieces")) ,@(map piece-link (cdr group)))))))
                groups))))
 
 (define (collection-title key)
   (or (any (lambda (c) (and (equal? (ref c "key") key) (ref c "title")))
            collections)
       key))
+
+;; Description of a collection as a list of nodes, or #f when it has none.
+;; sxml->html escapes every string that it writes, so xml->sxml parses the
+;; HTML fragment of the catalog, which must be well-formed XML, into nodes
+;; that sxml->html writes as elements.
+(define (collection-description key)
+  (let ((html (any (lambda (c) (and (equal? (ref c "key") key) (ref c "description")))
+                   collections)))
+    (and html
+         (match (xml->sxml (string-append "<div>" html "</div>"))
+           (('*TOP* ('div nodes ...)) nodes)))))
 
 (define (newest n)
   (let ((dated (filter (cut ref <> "id") pieces)))
@@ -336,6 +356,6 @@
                          identity style-url)
             (index-pages "collection" "Collections"
                          (group-by (lambda (p) (vector->list (ref p "collections" #()))))
-                         collection-title collection-url)
+                         collection-title collection-url collection-description)
             (static-directory "site/static/css" "css")
             (static-directory "site/static/js" "js")))

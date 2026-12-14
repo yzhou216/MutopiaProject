@@ -4,8 +4,14 @@
 #
 # Input: an array with the metadata of each piece, as engrave-piece writes
 # it.  Named arguments: $lilypond; $composers, an array that holds
-# datafiles/composers.toml converted to JSON, as --slurpfile reads it; and
-# $collections, the text of datafiles/collections.dat.
+# datafiles/composers.toml converted to JSON, as --slurpfile reads it;
+# $collections, the text of datafiles/collections.dat; and info_KEY, the
+# text of collections/KEY/collection-info.dat, for each collection KEY that
+# has one.
+#
+# The catalog gives each such collection its text in description, an HTML
+# fragment whose relative links lead to files beside the page of the
+# collection.
 #
 # The catalog gives each composer the name that the website shows in
 # composers, and the fields of its entry in datafiles/composers.toml in
@@ -73,6 +79,7 @@ $composers[0] as $entries
     select(length > 0)
     | capture("^(?<key>[^:]+):\\s*(?<title>.*):(?<ids>[0-9, ]*)$")
     | .ids |= (split(",") | map(select(test("[0-9]")) | tonumber))
+    | . + ($ARGS.named["info_" + .key] | if . then {description: .} else {} end)
   )) as $collections
 # Pieces that engraved.  The first directory of a piece is the key of its
 # composer, which the header may leave out, as it may leave out the title.

@@ -1,17 +1,22 @@
 # Website, included by the Makefile at the root.
 #
 # The catalog in $(BUILD)/catalog.json joins the metadata of the pieces
-# with the data files in datafiles/.  taplo first converts the composers in
-# datafiles/composers.toml to JSON for jq, and the catalog gives each the
-# name that the website shows.  Haunt reads the catalog with site/haunt.scm
-# and writes the pages into $(BUILD)/site, which replaces everything in
-# $(DIST) but ftp/.  Pagefind then indexes the piece pages for the search
-# page.
+# with the data files in datafiles/ and the description of each collection
+# in collections/KEY/collection-info.dat.  taplo first converts the
+# composers in datafiles/composers.toml to JSON for jq, and the catalog
+# gives each the name that the website shows.  Haunt reads the catalog
+# with site/haunt.scm and writes the pages into $(BUILD)/site, which
+# replaces everything in $(DIST) but ftp/.  Pagefind then indexes the piece
+# pages for the search page.
 
 CATALOG := $(BUILD)/catalog.json
 COMPOSERS := $(BUILD)/composers.json
 COLLECTIONS := datafiles/collections.dat
 SITE_SOURCES := $(shell find site -type f ! -name '*.mk')
+# Description of each collection that has one, and the directories under
+# collections/, whose times change when a file in them is added or removed
+COLLECTION_INFO := $(wildcard collections/*/collection-info.dat)
+COLLECTION_DIRS := $(shell find collections -mindepth 1 -type d)
 # Keys of the composers of the pieces, which are their first directories
 PIECE_COMPOSERS := $(sort $(foreach p,$(PIECES),$(firstword $(subst /, ,$(p)))))
 
@@ -20,12 +25,13 @@ $(COMPOSERS): datafiles/composers.toml
 	taplo get --file-path=$< --output-format=json >$@.tmp
 	mv -- $@.tmp $@
 
-$(CATALOG): $(PIECE_META) $(COMPOSERS) $(COLLECTIONS) site/catalog.jq
+$(CATALOG): $(PIECE_META) $(COMPOSERS) $(COLLECTIONS) $(COLLECTION_INFO) $(COLLECTION_DIRS) site/catalog.jq
 	@mkdir -p -- $(@D)
 	$(file >$@.list,$(PIECE_META))
 	xargs --arg-file=$@.list cat -- | jq --slurp --sort-keys --from-file site/catalog.jq \
 	  --arg lilypond '$(LILYPOND_VERSION)' --slurpfile composers $(COMPOSERS) \
-	  --rawfile collections $(COLLECTIONS) >$@.tmp
+	  --rawfile collections $(COLLECTIONS) \
+	  $(foreach f,$(COLLECTION_INFO),--rawfile info_$(word 2,$(subst /, ,$(f))) $(f)) >$@.tmp
 	mv -- $@.tmp $@
 	rm -f -- $@.list
 
