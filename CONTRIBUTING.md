@@ -10,6 +10,11 @@ website describes how to submit music by email.
 Write the subject line as `area: description`, as in the Linux kernel and
 Nixpkgs.  Keep the subject to about 72 characters.
 
+GitHub Actions runs `lint-commits` on each pull request.  It checks that
+every subject has the form `area: description` and that no commit is a
+merge or a fixup.  `lint-commits origin/master`, in the shell of
+`nix develop`, runs the same check on a local branch.
+
 ### Area
 
 The area is the deepest directory that contains every file the commit
