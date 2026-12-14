@@ -44,6 +44,14 @@ def display:
     else " (\(year("born"))\u2013\(if .living then "" else year("died") end))"
     end;
 
+# Instruments of a piece, from the list in its header separated by commas.
+# A comma inside parentheses, as in Voice (Soprano, Alto), stays in its
+# name.
+def instruments_of:
+  .instrument // ""
+  | [splits(",(?![^(]*\\))")]
+  | map(gsub("^\\s+|\\s+$"; "") | select(length > 0));
+
 $composers[0] as $entries
 | ($entries | map_values(display)) as $names
 | ($collections | split("\n") | map(
@@ -55,7 +63,7 @@ $composers[0] as $entries
 # composer, which the header may leave out, as it may leave out the title.
 | (map(
     select(.status == "ok")
-    | . + {composer: (.path | split("/")[0]), title: (.title // .name)}
+    | . + {composer: (.path | split("/")[0]), title: (.title // .name), instruments: instruments_of}
   ) | sort_by(.path)) as $ok
 | ($ok | map(.composer) | unique) as $keys
 | {
@@ -65,13 +73,12 @@ $composers[0] as $entries
     composers: ($keys | map({key: ., value: ($names[.] // .)}) | from_entries),
     composerDetails: ($keys | map(select($entries[.]) | {key: ., value: $entries[.]}) | from_entries),
     styles: ($ok | map(.style // empty) | unique),
-    instruments: ($ok | map(.instrument // "" | split(",")[] | gsub("^\\s+|\\s+$"; "") | select(length > 0)) | unique),
+    instruments: ($ok | map(.instruments[]) | unique),
     collections: $collections,
     pieces: ($ok | map(
       . as $piece
       | . + {
           composerName: ($names[.composer] // .composer),
-          instruments: (.instrument // "" | split(",") | map(gsub("^\\s+|\\s+$"; "") | select(length > 0))),
           collections: [$collections[] | select(.ids | index($piece.id // -1)) | .key]
         }
       | del(.seconds, .warnings, .maintainerEmail)
