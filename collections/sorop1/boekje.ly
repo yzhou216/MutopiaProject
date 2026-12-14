@@ -12,11 +12,11 @@ Enjoy this music!
 
 Mark Van den Borre <mark@markvdb.be>
 %}
-\paper {
-  linewidth = 160 \mm
+\layout {
+  line-width = 160 \mm
 }
 
-\version "2.2.0"
+\version "2.26.0"
 
 \header {
   mutopiatitle = "Divertissements pour la guitare"
@@ -40,22 +40,28 @@ Mark Van den Borre <mark@markvdb.be>
   source =	"Golden Music Press/GFA/Frederic Noad facsimile edition"
   composer =	"Fernando Sor"
   enteredby	= "Mark Van den Borre"
-  tagline =	"\\parbox{\\hsize}{\\thefooter\\quad\\small\\noindent\\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[\\textwidth][c]{It has been typeset by " + \maintainer + ". Copyright \\copyright " + \maintainer + " 2004.} \\makebox[\\textwidth][c]{\\footnotesize This work is licensed under the Creative Commons Attribution-ShareAlike License, with the additional permission that attribution is not} \\makebox[\\textwidth][c]{\\footnotesize required in an audio derivative of this work. To view a copy of that license visit \\texttt{http://creativecommons.org/licenses/by-sa/4.0/} } \\makebox[\\textwidth][c]{\\footnotesize or send a letter to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA.}}"
+  tagline = \markup \center-column {
+    \line { This music is part of the Mutopia project: \typewriter "http://www.MutopiaProject.org/" }
+    \concat { "It has been typeset by " \fromproperty #'header:maintainer ". Copyright © " \fromproperty #'header:maintainer " 2004." }
+    \small \line { This work is licensed under the Creative Commons Attribution-ShareAlike License, with the additional permission that attribution is not }
+    \small \line { required in an audio derivative of this work. To view a copy of that license visit \typewriter "http://creativecommons.org/licenses/by-sa/4.0/" }
+    \small \line { or send a letter to Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA. }
+  }
   footer = 	"Mutopia-2004/05/03"
 }
 
-upperVoice = \notes \relative c''{
+upperVoice =  \relative c''{
   \repeat volta 2 {
     b4 b c|									%1
     d4.. e16 d4|									%2
     <e c> <fis d> <g e>|								%3
     <fis d>
-    \once \override Slur  #'attachment-offset = #'((0 . -0.4) . (-0.6 . -1.5))	%tweak slur
+    \once \override Slur.attachment-offset = #'((0 . -0.4) . (-0.6 . -1.5))	%tweak slur
     \grace fis16( <e c>8.) d16 <d b>4|						%4 facsimile: grace fis slurs to e, not c
     <g b,><b b,> <d b,>|								%5
-    fis,4. \slurDown \times 2/3 {g16( fis  e)} <fis c>8[ fis]|			%6
+    fis,4. \slurDown \tuplet 3/2 {g16( fis  e)} <fis c>8[ fis]|			%6
     <g b,>4 <b b,> <d b,>|							%7
-    <fis, c>4. \times 2/3 {g16( fis  e)}  fis8[ fis]|				%8
+    <fis, c>4. \tuplet 3/2 {g16( fis  e)}  fis8[ fis]|				%8
     <g b, g e>4 r8<cis, g a,>[ <cis g a,><cis g a,>]|				%9
     <d fis, d>4<d fis, d> r4|							%10
   }										%end 1st repeat
@@ -72,7 +78,7 @@ upperVoice = \notes \relative c''{
   }										%end 2nd repeat
 }										%end upperVoice
 
-lowerVoice = \notes \relative c'{
+lowerVoice =  \relative c'{
   \repeat volta 2 {
     \stemDown g2.|								%1
     g2.|										%2
@@ -97,7 +103,7 @@ lowerVoice = \notes \relative c'{
   }										%end 2nd repeat
 }										%end lowerVoice
 
-middleVoice = \notes \relative c'{
+middleVoice =  \relative c'{
   \repeat volta 2 {
     \stemUp  g'8[ d] \stemDown  g[ d a' d,]|					%1
     b'8[ g] b[ g16 c]  b8[ g]|							%2
@@ -124,19 +130,19 @@ middleVoice = \notes \relative c'{
 }										%end middleVoice
 
 \score {
-  \context Staff=upper \notes <<
+  \context Staff = "upper"  <<
     \time 3/4
     \key g \major
     \clef violin
-    \context Voice = one {
+    \context Voice = "one" {
       \voiceOne
       \upperVoice
     }
-    \context Voice = two {
+    \context Voice = "two" {
       \voiceTwo
       \middleVoice
     }
-    \context Voice = three {
+    \context Voice = "three" {
       \voiceThree
       \lowerVoice
     }
@@ -149,7 +155,7 @@ middleVoice = \notes \relative c'{
 
 
 
-upperVoice = \notes \relative c'{
+upperVoice =  \relative c'{
   \repeat volta 2 {
     %begin repeat #1
     \partial 8*1 \stemDown d'8|							%upbeat
@@ -157,7 +163,7 @@ upperVoice = \notes \relative c'{
     g16 d  b8[ <d b>]|								%2
     <c a> \grace d16 \slurDown <c a>16( <b g>) <c a>8|				%3
     <b g> <c a> <cis ais>|							%4
-    \slurUp \times 2/3 {d16( e  d)}  g8[ g]|					%5
+    \slurUp \tuplet 3/2 {d16( e  d)}  g8[ g]|					%5
     g16. d32  b8[ d]|								%6
     cis[ \grace d16 \slurDown cis16(  b) cis8]|					%7
     <d fis,>r8									%8.1
@@ -209,7 +215,7 @@ upperVoice = \notes \relative c'{
     g16 d  b8[ <d b>]|								%34
     <c a> \grace d16 \slurDown <c a>16( <b g>) <c a>8|				%35
     <b g> <c a> <cis ais>|							%36
-    \times 2/3 {d16 e d}  g8[ g]|							%37
+    \tuplet 3/2 {d16 e d}  g8[ g]|							%37
     g16. d32  b8[ d]|								%38
     cis[ \grace d16 \slurDown cis16(  b) cis8]|					%39
     <d fis,>r8									%40.1
@@ -229,7 +235,7 @@ upperVoice = \notes \relative c'{
   }										%end repeat #6
 }
 
-lowerVoice = \notes \relative c'{
+lowerVoice =  \relative c'{
   \partial 8*1 s8|								%upbeat
   \stemDown g'4 r8|								%1
   g4 r8|										%2
@@ -281,16 +287,16 @@ lowerVoice = \notes \relative c'{
 }
 
 \score {
-  \context Staff=guitar \notes <<
+  \context Staff = "guitar"  <<
     \time 3/8
     \key g \major
     \clef violin
-    \context Voice = one {
+    \context Voice = "one" {
       \voiceOne
-      \override TupletBracket #'number-visibility = ##f				%no tuplet numbers in this voice
+      \omit TupletNumber				%no tuplet numbers in this voice
       \upperVoice
     }
-    \context Voice = two {
+    \context Voice = "two" {
       \voiceTwo
       \lowerVoice
     }
@@ -302,7 +308,7 @@ lowerVoice = \notes \relative c'{
 }
 
 
-upperVoice = \notes \relative c'''{
+upperVoice =  \relative c'''{
   \key d \major
   \partial 8*1 \stemUp <a fis>8^\markup {La 6e corde en Re}|			%upbeat
   <a fis>4 <fis d>8 <g e>4 <b g>8|						%1
@@ -387,7 +393,7 @@ upperVoice = \notes \relative c'''{
   <d fis, d,>4. r4 r8\bar "||"							%79
 }										%end upperVoice
 
-middleVoice = \notes \relative c{
+middleVoice =  \relative c{
   \stemUp \partial 8*1 s8|							%upbeat
   d8 d' d d, d' d|								%1
   d,8 d' d d, d' d|								%2
@@ -456,7 +462,7 @@ middleVoice = \notes \relative c{
   s2.|s2.|s2.\bar "||"								%77-79
 }										%end middleVoice
 
-lowerVoice = \notes \relative c {
+lowerVoice =  \relative c {
   \stemDown \partial 8*1 r8|							%upbeat
   d4. d|										%1
   d d|										%2
@@ -543,12 +549,12 @@ lowerVoice = \notes \relative c {
 \score {
   \context Staff <<
     \time 6/8
-    \override NoteCollision #'merge-differently-dotted = ##t
-    \override NoteCollision #'merge-differently-headed = ##t
+    \override NoteCollision.merge-differently-dotted = ##t
+    \override NoteCollision.merge-differently-headed = ##t
     \clef violin
-    \context Voice = one \override TupletBracket #'number-visibility = ##f \upperVoice
-    \context Voice = two \lowerVoice
-    \context Voice = three \middleVoice
+    \context Voice = "one" { \omit TupletNumber \upperVoice }
+    \context Voice = "two" \lowerVoice
+    \context Voice = "three" \middleVoice
   >>
   \header {
     %meter = "Allegretto"
@@ -558,7 +564,7 @@ lowerVoice = \notes \relative c {
 
 
 
-upperVoice = \notes \relative c''' {
+upperVoice =  \relative c''' {
   \repeat volta 2 {
     \stemUp
     <g e>4 <g e> <g e>|					%1
@@ -569,7 +575,7 @@ upperVoice = \notes \relative c''' {
     <d c> <c' fis,> <b g>|				%6
     \stemDown \dynamicUp
     \appoggiatura b16\p a8 s s2|				%7
-    \dynamicBoth
+    \dynamicNeutral
     \stemUp
     <fis c>4 <g b,> r|					%8
   }
@@ -586,7 +592,7 @@ upperVoice = \notes \relative c''' {
   }
 }
 
-middleVoice = \notes \relative c'' {
+middleVoice =  \relative c'' {
   \repeat volta 2 {
     s2.|s|s|s|s|s|s|s|
   }
@@ -602,7 +608,7 @@ middleVoice = \notes \relative c'' {
     s2.|							%16
   }
 }
-lowerVoice = \notes \relative c' {
+lowerVoice =  \relative c' {
   \repeat volta 2 {
     \stemDown
     c4 c' c|						%1
@@ -629,11 +635,11 @@ lowerVoice = \notes \relative c' {
 \score {
   \context Staff <<
     \time 3/4
-    \override Staff.NoteCollision #'merge-differently-dotted = ##t
-    \override Staff.NoteCollision #'merge-differently-headed = ##t
-    \context Voice = one \upperVoice
-    \context Voice = two \middleVoice
-    \context Voice = three \lowerVoice
+    \override Staff.NoteCollision.merge-differently-dotted = ##t
+    \override Staff.NoteCollision.merge-differently-headed = ##t
+    \context Voice = "one" \upperVoice
+    \context Voice = "two" \middleVoice
+    \context Voice = "three" \lowerVoice
   >>
   \header {
     %meter = "Andante"
@@ -643,33 +649,33 @@ lowerVoice = \notes \relative c' {
 
 
 
-upperVoice = \notes \relative c' {
+upperVoice =  \relative c' {
   \repeat volta 2 {
     \partial 8*2 <e' c>8 <g b,>|			%1
     \stemUp \grace g16 <f a,>8[ r16 <e g,>] <d f,>8 <b g g,>|%slur between grace note and f missing
-    <c e, c> r \stemBoth <c' e, c> <b g>|		%3
+    <c e, c> r \stemNeutral <c' e, c> <b g>|		%3
     \stemUp <a f>[ r16 <g e>] <f d>8 <e c>|	%4 16th rest position too low
     <d b> r <e c> <g b,>|				%5
     \grace g16 <f a,>8[ r16 <e g,>] <d f,>8 <b g>|	%6
-    <c e, c> r8 \stemBoth <c' e, c> <b d, gis,>|	%7
+    <c e, c> r8 \stemNeutral <c' e, c> <b d, gis,>|	%7
     <a c, a>[ r16 g] <fis c d,>8 <a c, d,>|	%8
     \stemUp <g b, g,> r8
   }
   \repeat volta 2 {
-    \stemBoth <g d b g>_\markup {\italic {cres}} <a fis c g>| %9
+    \stemNeutral <g d b g>_\markup {\italic {cres}} <a fis c g>| %9
     <b f d g,>[ r16 <c e, c>] <d g, f b,>8\f <e g, e c>|%10 facsimile says "f" instead of "F"
     <f d, b g> r <e c>\p <b gis>|		%11
     <c a>[ r16 <gis e>] <a f>8 <f d f,>|	%12
     \stemUp <d b g>4 <e c c,>8 <g bes, e,,>|	%13
     \grace g16 <f a,>8[ r16 <e g,>] <d f,>8 <b f>|	%14
-    <c e, c> r \stemBoth <gis' d b e,> <a c, f,>16 r|%15
-    \stemUp <b f d>8[] \stemBoth <c e, c a>16. <a es c fis,>32 \stemUp <g e c g>8 <b, f g,>|%16
+    <c e, c> r \stemNeutral <gis' d b e,> <a c, f,>16 r|%15
+    \stemUp <b f d>8[] \stemNeutral <c e, c a>16. <a es c fis,>32 \stemUp <g e c g>8 <b, f g,>|%16
     \partial 8*2 <c e, c> r
   }			%17
 
 }
 
-lowerVoice = \notes \relative c'' {
+lowerVoice =  \relative c'' {
   \partial 8*2 s4|	%1
   \stemDown s2|			%2
   s2|			%3
@@ -702,91 +708,91 @@ lowerVoice = \notes \relative c'' {
 }
 
 
-upperVoice = \notes \relative c' {
+upperVoice =  \relative c' {
   \repeat volta 2 {
-    \partial 4*1 \stemUp e'8 ~ \set tupletSpannerDuration = #(ly:make-moment 1 8)			%1
-    \tupletUp \slurDown \times 2/3 {e16[ fis( g)]}|
-    \override TupletBracket #'bracket-visibility = ##f
-    \override TupletBracket #'number-visibility = ##f
-    \times 2/3 {f[ gis( a)] e([ f d)]} b8 ~ \times 2/3 {b16[ d( b)]}|				%2
+    \partial 4*1 \stemUp e'8 ~ \tupletSpan 8			%1
+    \tupletUp \slurDown \tuplet 3/2 {e16[ fis( g)]}|
+    \override TupletBracket.bracket-visibility = ##f
+    \omit TupletNumber
+    \tuplet 3/2 {f[ gis( a)] e([ f d)]} b8 ~ \tuplet 3/2 {b16[ d( b)]}|				%2
     c8 r c' b|											%3
     a[ g f e]|											%4
-    \times 2/3 { d16[ g, g]} \grace a \times 2/3 {g[ fis g]} e'8 ~ \times 2/3 {e16[ fis( g)]}|	%5
-    \times 2/3 {f[ gis( a)] e( f) d} b8 ~ \times 2/3 {b16[ d b]}| 				%6
+    \tuplet 3/2 { d16[ g, g]} \grace a \tuplet 3/2 {g[ fis g]} e'8 ~ \tuplet 3/2 {e16[ fis( g)]}|	%5
+    \tuplet 3/2 {f[ gis( a)] e( f) d} b8 ~ \tuplet 3/2 {b16[ d b]}| 				%6
     c8 r c' b |											%7
-    a \times 2/3 {c16([ b a)]} g8 fis|								%8
+    a \tuplet 3/2 {c16([ b a)]} g8 fis|								%8
     g r												%9
   }
   \repeat volta 2 {
     g a|												%10
     b8. c16 d8 e|											%11
-    f r \stemDown \slurUp \times 2/3 {e16[ c e(] b)[ gis b(]}|					%12
-    \times 2/3 {c)[ a c(] gis)[ e gis] \grace b <a f>[ <gis e> <a f>] c( a) <f d>}|		%13
-    \stemUp <e c>8 <d b e,,> e ~ \times 2/3 {e16[ fis g]}|					%14
+    f r \stemDown \slurUp \tuplet 3/2 {e16[ c e(] b)[ gis b(]}|					%12
+    \tuplet 3/2 {c)[ a c(] gis)[ e gis] \grace b <a f>[ <gis e> <a f>] c( a) <f d>}|		%13
+    \stemUp <e c>8 <d b e,,> e ~ \tuplet 3/2 {e16[ fis g]}|					%14
     \slurDown
-    \times 2/3 {f16[ gis( a)] e( f) d} \slurUp b!8( \times 2/3 {b16)[ \slurDown d( b)]}|		%15
+    \tuplet 3/2 {f16[ gis( a)] e( f) d} \slurUp b!8( \tuplet 3/2 {b16)[ \slurDown d( b)]}|		%15
     c8 r gis' a|											%16
     b											%17.1
-    \times 2/3 {\stemUp c8 <a es c>16} 							%17.2
+    \tuplet 3/2 {\stemUp c8 <a es c>16} 							%17.2
     g8											%17.3
     b,|											%17.4
     <c c,> s										%18
   }
 }
 
-middleVoice = \notes \relative c' {
+middleVoice =  \relative c' {
   \repeat volta 2 {
     \partial 4*1 s4
-    \override TupletBracket #'bracket-visibility = ##f
-    \override TupletBracket #'number-visibility = ##f
+    \override TupletBracket.bracket-visibility = ##f
+    \omit TupletNumber
     s2 s s s s s s s4
   }
   \repeat volta 2 {
     s4 s2 s s s s s
-    \times 2/3 {\stemUp gis'16[ d' f]} 								%17.1
-    \times 2/3 { c[ e] s}										%17.2
-    \times 2/3 {g,16[ c e]}									%17.3
-    \times 2/3 {g,,16[ d' fis]}|									%17.4
+    \tuplet 3/2 {\stemUp gis'16[ d' f]} 								%17.1
+    \tuplet 3/2 { c[ e] s}										%17.2
+    \tuplet 3/2 {g,16[ c e]}									%17.3
+    \tuplet 3/2 {g,,16[ d' fis]}|									%17.4
     s4
   }
 }
-lowerVoice = \notes \relative c' {
+lowerVoice =  \relative c' {
   \repeat volta 2 {
-    \partial 4*1 \tupletDown \times 2/3 {c16[ b' c]} \stemDown bes8				%1
-    a r \times 2/3 {r16 as([ g)]} f8|								%2
-    \override TupletBracket #'bracket-visibility = ##f
-    \override TupletBracket #'number-visibility = ##f
-    \times 2/3 {r16 e[ g]} c,8 \times 2/3 {a''16[ c, a'] g c, g'}|				%3
-    \times 2/3 {f[ c f] e[ c e] d[ g, b] c[ c, e]}|						%4
-    \slurUp \times 2/3 {g s8 s8. c,16[ b'( c)]} bes8|						%5
-    a r \times 2/3 {r16 as[ g]} f8|								%6
-    \times 2/3 {r16 e[ g]} c,8 \times 2/3 {e'16[ c e] d[ gis, e']}|				%7
-    \times 2/3 {c[ a e']} r8 \times 2/3 {d16[ b d] c[ a c]}|					%8
-    \times 2/3 {b[ d, g]} g,8									%9
+    \partial 4*1 \tupletDown \tuplet 3/2 {c16[ b' c]} \stemDown bes8				%1
+    a r \tuplet 3/2 {r16 as([ g)]} f8|								%2
+    \override TupletBracket.bracket-visibility = ##f
+    \omit TupletNumber
+    \tuplet 3/2 {r16 e[ g]} c,8 \tuplet 3/2 {a''16[ c, a'] g c, g'}|				%3
+    \tuplet 3/2 {f[ c f] e[ c e] d[ g, b] c[ c, e]}|						%4
+    \slurUp \tuplet 3/2 {g s8 s8. c,16[ b'( c)]} bes8|						%5
+    a r \tuplet 3/2 {r16 as[ g]} f8|								%6
+    \tuplet 3/2 {r16 e[ g]} c,8 \tuplet 3/2 {e'16[ c e] d[ gis, e']}|				%7
+    \tuplet 3/2 {c[ a e']} r8 \tuplet 3/2 {d16[ b d] c[ a c]}|					%8
+    \tuplet 3/2 {b[ d, g]} g,8									%9
   }
   \repeat volta 2 {
-    \times 2/3 {b'16[ g d'] c[ g fis']}|								%10
-    \times 2/3 {d[ g, f'!] d[ f <e c>] b[ f' g] c,[ e g]}|					%11
-    \times 2/3 {d[ g b,]} g8 s4|									%12
+    \tuplet 3/2 {b'16[ g d'] c[ g fis']}|								%10
+    \tuplet 3/2 {d[ g, f'!] d[ f <e c>] b[ f' g] c,[ e g]}|					%11
+    \tuplet 3/2 {d[ g b,]} g8 s4|									%12
     s2|												%13
-    \times 2/3 {r16 fis([ g)] s8. c,16[ b'( c)]} bes8|						%14
-    a r \times 2/3 {s16 as([ g)]} f8|								%15
-    \times 2/3 {r16 e[ g]} c,8 \times 2/3 {e16[ b' d] a'[ f, c']}|				%16
+    \tuplet 3/2 {r16 fis([ g)] s8. c,16[ b'( c)]} bes8|						%14
+    a r \tuplet 3/2 {s16 as([ g)]} f8|								%15
+    \tuplet 3/2 {r16 e[ g]} c,8 \tuplet 3/2 {e16[ b' d] a'[ f, c']}|				%16
     gis8												%17.1
-    \times 2/3 {a8 fis16]}									%17.2
+    \tuplet 3/2 {a8 fis16]}									%17.2
     g8												%17.3
     g,8|												%17.4
-    \stemDown \partial 4*1 \times 2/3 {c16[ e g]} c8|						%18
+    \stemDown \partial 4*1 \tuplet 3/2 {c16[ e g]} c8|						%18
   }
 }
 \score {
   \context Staff <<
     \time 2/4 %Original says "C"
-    \override Staff.NoteCollision #'merge-differently-dotted = ##t
-    \override Staff.NoteCollision #'merge-differently-headed = ##t
-    \context Voice = one \upperVoice
-    \context Voice = two \middleVoice
-    \context Voice = three \lowerVoice
+    \override Staff.NoteCollision.merge-differently-dotted = ##t
+    \override Staff.NoteCollision.merge-differently-headed = ##t
+    \context Voice = "one" \upperVoice
+    \context Voice = "two" \middleVoice
+    \context Voice = "three" \lowerVoice
   >>
   \header {
     meter = ""
@@ -796,7 +802,7 @@ lowerVoice = \notes \relative c' {
 
 
 
-upperVoice = \notes \relative c'' {
+upperVoice =  \relative c'' {
   \key c \minor
   \repeat volta 2 {
     \partial 8*2
@@ -826,16 +832,16 @@ upperVoice = \notes \relative c'' {
     \key c \major
     \stemDown
     <e c> <g b,>|							%16.2
-    \stemBoth
+    \stemNeutral
     \grace g16 <f a,>8[ r16 <e g,>] <d f,>8 <b g g,>|		%17
     <c e, c> r \stemDown <c' e, c> <b g>|				%18
-    \stemBoth
+    \stemNeutral
     <a f>[ r16 <g e>] <f d b,>8 <e c c,>|				%19
     <d b g,> r <e c c,> <g b, c,>|				%20
     <f a,>[ r16 e] <d f, f,>8 <b f g,>|				%21
     <c e, c> r \stemDown <c' e, c> <b d, gis,>|			%22
     <a c, a>[ r16 g] <fis c d,>8 <a c, d,>|			%23
-    \stemBoth
+    \stemNeutral
     <g b, g,> r							%24.1
   }
   \repeat volta 2 {
@@ -844,7 +850,7 @@ upperVoice = \notes \relative c'' {
     <b f! d g,>[ r16 <c e, c>] <d g, f b,>8 <e g, e c>		%25
     <f d, b g> r <e c> <b gis>|					%26
     <c a>[ r16 <gis e>] <a f>8 <f d f,>|				%27
-    \stemBoth <d b g>4 <e c c,>8 <g bes, e,>|			%28
+    \stemNeutral <d b g>4 <e c c,>8 <g bes, e,>|			%28
     \grace g16 <f a, f,>8[ r16 <e g,>] <d f, g,>8 <b f g,>|		%29
     <c e, c> r <gis' d b e,> <a c, f,>|				%30
     <b f d> <c e, c a>16.[ <a es c fis,>32] <g e c g>8 <b, f g,>|	%31
@@ -852,7 +858,7 @@ upperVoice = \notes \relative c'' {
   }
 }
 
-middleVoice = \notes \relative c'' {
+middleVoice =  \relative c'' {
   \key c \minor
   \repeat volta 2 {
     \partial 8*2 s4|s2|s|s|s|s|s|					%1-6
@@ -876,7 +882,7 @@ middleVoice = \notes \relative c'' {
   }
 }
 
-lowerVoice = \notes \relative c'' {
+lowerVoice =  \relative c'' {
   \key c \minor
   \repeat volta 2 {
     \partial 8*2 r8 \stemDown <g es c>|
@@ -927,11 +933,11 @@ lowerVoice = \notes \relative c'' {
 \score {
   \context Staff <<
     \time 2/4
-    \override Staff.NoteCollision #'merge-differently-dotted = ##t
-    \override Staff.NoteCollision #'merge-differently-headed = ##t
-    \context Voice = one \upperVoice
-    \context Voice = two \middleVoice
-    \context Voice = three \lowerVoice
+    \override Staff.NoteCollision.merge-differently-dotted = ##t
+    \override Staff.NoteCollision.merge-differently-headed = ##t
+    \context Voice = "one" \upperVoice
+    \context Voice = "two" \middleVoice
+    \context Voice = "three" \lowerVoice
   >>
   \header {
     meter = ""
@@ -942,7 +948,7 @@ lowerVoice = \notes \relative c'' {
 
 
 
-upperVoice = \notes \relative c'' {
+upperVoice =  \relative c'' {
   \key f \major
   \repeat volta 2 {
     \stemDown
@@ -958,8 +964,8 @@ upperVoice = \notes \relative c'' {
     <b f d g,>4 <b f d g,>8. b16 <b f d g,>4 <b f d g,>|				%9
     <c e, c>4 r8. b16 \grace b16( a8.[) g16 \grace g( f8.) e16]|			%10
     d4 <f d f,> <e c g> <d b g>|							%11
-    <e c c,>8 \times 2/3 {g,16[ g' g]} g,8 <g' g,> <g g,>4 <b f d g,>|		%12
-    <c e, c>8 \times 2/3 {g,16[ g' g]} g,8 <g' g,> <g g,>4 <b f d g,>|		%13
+    <e c c,>8 \tuplet 3/2 {g,16[ g' g]} g,8 <g' g,> <g g,>4 <b f d g,>|		%12
+    <c e, c>8 \tuplet 3/2 {g,16[ g' g]} g,8 <g' g,> <g g,>4 <b f d g,>|		%13
     <c e, c>4 \stemUp <c, e, c> <c e, c>  r|					%14
   }
   \repeat volta 2 {
@@ -982,7 +988,7 @@ upperVoice = \notes \relative c'' {
     \dynamicUp
     f4 f8. f16 g4.\> e8\!|							%31
     f4 f8. f16 g4.\> e8\!|							%32
-    \dynamicBoth
+    \dynamicNeutral
     <f a, f,>4 <f c a f>\f <g e bes f> <a es c f,>|				%33
     \stemDown <bes d, bes> <c f, es a,> <d f, d bes> r|				%34
     <e bes g c,>\ff <e bes g c,>8. e16 <e bes g c,>4 <e bes g c,>|		%35
@@ -994,7 +1000,7 @@ upperVoice = \notes \relative c'' {
   }
 }
 
-middleVoice = \notes \relative c' {
+middleVoice =  \relative c' {
   \key f \major
   \repeat volta 2 {
     s1|
@@ -1019,7 +1025,7 @@ middleVoice = \notes \relative c' {
   }
 }
 
-lowerVoice = \notes \relative c {
+lowerVoice =  \relative c {
   \key f \major
   \repeat volta 2 {
     s1|										%1
@@ -1070,11 +1076,11 @@ lowerVoice = \notes \relative c {
 \score {
   \context Staff <<
     \time 4/4
-    \override Staff.NoteCollision #'merge-differently-dotted = ##t
-    \override Staff.NoteCollision #'merge-differently-headed = ##t
-    \context Voice = one \upperVoice
-    \context Voice = two \middleVoice
-    \context Voice = three \lowerVoice
+    \override Staff.NoteCollision.merge-differently-dotted = ##t
+    \override Staff.NoteCollision.merge-differently-headed = ##t
+    \context Voice = "one" \upperVoice
+    \context Voice = "two" \middleVoice
+    \context Voice = "three" \lowerVoice
   >>
   \header {
     metre = ""
