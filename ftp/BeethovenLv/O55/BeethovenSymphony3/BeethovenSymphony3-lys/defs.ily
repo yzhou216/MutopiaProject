@@ -36,7 +36,7 @@ tremolos = #(define-music-function (dur mus) (integer? ly:music?)
 
 #(define (unfold-tremolos mus)
    (if (eq? (ly:music-property mus 'name) 'TremoloRepeatedMusic)
-       (unfold-repeats mus)
+       (unfold-repeats '() mus)
        mus))
 
 unfoldTremolos = #(define-music-function (mus) (ly:music?)
