@@ -9,12 +9,8 @@ available for download. If you are new to the project please visit
 sheet music.
 
 This GITHUB repository is made available to promote this volunteer
-effort. There is a
-`wiki <https://github.com/MutopiaProject/MutopiaProject/wiki>`_
-available if you are interested in contributing using GITHUB.
-Please see the main website
-`contribution page <http://www.mutopiaproject.org/contribute.html>`_ for
-information on how to submit by email if you are not comfortable with GITHUB.
+effort.  `CONTRIBUTING.md <CONTRIBUTING.md>`_ describes how to contribute,
+through GitHub or by email, and the format of commit messages.
 
 Development environment
 -----------------------
@@ -40,11 +36,6 @@ trailing whitespace, without changing the music.  treefmt then gives
 each LilyPond file LF line endings, no blank lines at the end, and a
 final newline, and Git keeps the LilyPond files with LF line endings in
 every checkout.
-
-For each pull request, GitHub Actions runs ``lint-commits``, which checks
-that every commit subject has the form ``area: description`` and that no
-commit is a merge or a fixup.  ``lint-commits origin/master``, in the
-shell, runs the same check on a local branch.
 
 Building the archive and the website
 ------------------------------------
