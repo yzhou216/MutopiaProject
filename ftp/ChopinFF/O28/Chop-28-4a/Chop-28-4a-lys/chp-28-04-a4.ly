@@ -126,14 +126,11 @@ AxpianoVorsicht = \accidentalStyle piano-cautionary
 %
 VollRatio = \once\override Slur.ratio = #'1
 %
-%Triole = #(override-auto-beam-setting '(end * * 2 3) 1 8)
+%Triole = 
 DreiZweiBalken = \set Staff.beatLength = \musicLength 32
 SechzehntelBalken = \set Staff.beatLength = \musicLength 16
 AchtelBalken = \set Staff.beatLength = \musicLength 8
 ViertelBalken = {
-  #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 1 2 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
 }
 %
 %ViertelBalken = \set Staff.beatLength = \musicLength 4
@@ -423,7 +420,7 @@ dynamik = \context Staff \relative c{
   s8 \f \< s s \! s s
   #(Keil 0 -1 #t)
   s \> s s                    % Takt 17
-  s s s s \! #(Text 0 -.8 #t) s4-\deprecateddim s  % Takt 18
+  s s s s \! #(Text 0 -.8 #t) s4-\dim s  % Takt 18
   #(Dynamik 1 -.8 #t)
   s \p s2.                      % Takt 19
   #(Keil 0 -2.4 #f)
@@ -532,7 +529,7 @@ MIDIdynamikR = \context Staff \relative c{
   \tempo 4 = 52 s
   \tempo 4 = 50 s
   \tempo 4 = 48 s               % Takt 17
-  s \> s s s s4-\deprecateddim s          % Takt 18
+  s \> s s s s4-\dim s          % Takt 18
   s2 s                          % Takt 19
   s \tempo 4 = 47 s \tempo 4 = 46       % Takt 20
   s \tempo 4 = 45 s \tempo 4 = 44       % Takt 21
@@ -570,7 +567,7 @@ MIDIdynamikL = \context Staff \relative c{
   s4 \< s2.                     % Takt 16
   s8 \!_\f s s s s
   s s s                       % Takt 17
-  s \> s s s s4-\deprecateddim s          % Takt 18
+  s \> s s s s4-\dim s          % Takt 18
   s8 \> \mf s s s \mp s8 \> \mf s s s \mp % Takt 19
   s8 \> \mp s s s \p s8 \> \mp s s s \p % Takt 20
   s8 \> \p s s s \pp s8 \> \p s s s \pp % Takt 21

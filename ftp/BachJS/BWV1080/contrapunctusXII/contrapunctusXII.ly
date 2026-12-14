@@ -30,8 +30,6 @@
 % Some macros %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 autoBeam = {
-  #(override-auto-beam-setting '(end * * * *) 3 16)
-  #(override-auto-beam-setting '(end * * * *) 6 16)
 }
 
 higher = \override Script.padding = #1

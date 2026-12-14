@@ -246,9 +246,6 @@ BottomVoice =  \relative c' {
       {
         % The following makes the beaming group on every quarter note,
         % instead of on each whole measure:
-        #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-        #(override-auto-beam-setting '(end * * * *) 2 4 'Staff)
-        #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
         \key bes \major
         \time 3/4
         %        <<
@@ -263,9 +260,6 @@ BottomVoice =  \relative c' {
       {
         % The following makes the beaming group on every quarter note,
         % instead of on each whole measure:
-        #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-        #(override-auto-beam-setting '(end * * * *) 2 4 'Staff)
-        #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
         \key bes \major
         \time 3/4
         \clef bass

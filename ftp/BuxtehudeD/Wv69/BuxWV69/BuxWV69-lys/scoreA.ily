@@ -2,10 +2,6 @@
 global={\key d \dorian }
 qBeam = {
   %8tel in Halben, 16 in 4tel
-  #(override-auto-beam-setting '(end * * * *) 1 2 'Staff)
-  #(override-auto-beam-setting '(end 1 16 * *) 1 4 'Staff)
-  #(override-auto-beam-setting '(end 1 16 * *) 2 4 'Staff)
-  #(override-auto-beam-setting '(end 1 16 * *) 3 4 'Staff)
 }
 \score {
   <<

@@ -647,12 +647,10 @@ BottomVoiceRondo = \relative a {
       \globalAllegro
       % The following makes the beaming group on every quarter note,
       % instead of on each whole measure or eigth note or something:
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \TopVoiceAllegro
     }
     \new Staff = "down" {
       \globalAllegro
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \clef bass
       \BottomVoiceAllegro
     }
@@ -671,12 +669,10 @@ BottomVoiceRondo = \relative a {
       \globalRondo
       % The following makes the beaming group on every quarter note,
       % instead of on each whole measure or eigth note or something:
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \TopVoiceRondo
     }
     \new Staff = "down" {
       \globalRondo
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \clef bass
       \BottomVoiceRondo
     }

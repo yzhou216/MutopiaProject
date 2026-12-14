@@ -180,19 +180,13 @@ AxpianoVorsicht = \accidentalStyle piano-cautionary
 %
 VollRatio = \once\override Slur.ratio = #'1
 %
-%Triole = #(override-auto-beam-setting '(end * * 2 3) 1 8)
+%Triole = 
 DreiZweiBalken = \set Staff.beatLength = \musicLength 32
 SechzehntelBalken = \set Staff.beatLength = \musicLength 16
 %AchtelBalken = \set Staff.beatLength = \musicLength 8
 AchtelBalken = {
-  #(override-auto-beam-setting '(end * * * *) 1 8 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 2 8 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 3 8 'Staff)
 }
 ViertelBalken = {
-  #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 1 2 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
 }
 %
 %ViertelBalken = \set Staff.beatLength = \musicLength 4

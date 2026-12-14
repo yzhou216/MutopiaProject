@@ -749,12 +749,10 @@ BottomVoiceVarThree = \relative a {
       \globalAllegro
       % The following makes the beaming group on every quarter note,
       % instead of on each whole measure or eigth note or something:
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \TopVoiceAllegro
     }
     \new Staff = "down" {
       \globalAllegro
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \clef bass
       \BottomVoiceAllegro
     }
@@ -771,12 +769,10 @@ BottomVoiceVarThree = \relative a {
     %   \set PianoStaff.instrumentName = "Piano"
     \new Staff = "up" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \TopVoiceThema
     }
     \new Staff = "down" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \clef bass
       \BottomVoiceThema
     }
@@ -793,12 +789,10 @@ BottomVoiceVarThree = \relative a {
     %   \set PianoStaff.instrumentName = "Piano"
     \new Staff = "up" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \TopVoiceVarOne
     }
     \new Staff = "down" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \BottomVoiceVarOne
     }
   >>
@@ -814,12 +808,10 @@ BottomVoiceVarThree = \relative a {
     %   \set PianoStaff.instrumentName = "Piano"
     \new Staff = "up" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \TopVoiceVarTwo
     }
     \new Staff = "down" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \BottomVoiceVarTwo
     }
   >>
@@ -835,12 +827,10 @@ BottomVoiceVarThree = \relative a {
     %   \set PianoStaff.instrumentName = "Piano"
     \new Staff = "up" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \TopVoiceVarThree
     }
     \new Staff = "down" {
       \globalMinuetto
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
       \BottomVoiceVarThree
     }
   >>

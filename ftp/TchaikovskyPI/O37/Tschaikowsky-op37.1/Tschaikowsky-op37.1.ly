@@ -40,22 +40,12 @@ noFlag = \once \override Flag.style = #'no-flag
 connekt = \once \override Stem.cross-staff  = ##t
 
 beaminga = {
-  #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 2 4 'Staff)
 }
 
 beamingb = {
-  #(revert-auto-beam-setting '(end * * * *) 1 4 'Staff)
-  #(revert-auto-beam-setting '(end * * * *) 2 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 1 8 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
 }
 
 beamingc = {
-  #(revert-auto-beam-setting '(end * * * *) 1 8 'Staff)
-  #(revert-auto-beam-setting '(end * * * *) 3 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 2 4 'Staff)
 }
 
 %Oberstimme: Oben

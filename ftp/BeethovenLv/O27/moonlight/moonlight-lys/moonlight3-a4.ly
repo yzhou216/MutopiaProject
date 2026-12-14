@@ -1054,8 +1054,6 @@ sustain =
       ragged-last = ##f
       ragged-bottom = ##f
       ragged-last-bottom = ##f
-      obsolete-between-system-padding = #0.1  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
-      obsolete-between-system-space = #0.1  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
     }
   }
 }

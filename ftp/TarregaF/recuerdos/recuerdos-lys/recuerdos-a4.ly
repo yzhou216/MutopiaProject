@@ -458,9 +458,6 @@ thescore = \score
       \time 3/4
       \key c \major
 
-      #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-      #(override-auto-beam-setting '(end * * * *) 1 2 'Staff)
-      #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
 
       \override Staff.NoteCollision.merge-differently-headed = ##t
       \override Staff.NoteCollision.merge-differently-dotted = ##t

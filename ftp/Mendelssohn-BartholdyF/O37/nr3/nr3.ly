@@ -37,17 +37,9 @@ hideBrackets = { \override TupletBracket.bracket-visibility = ##f }
 showTripletNumber = { \override TupletNumber.transparent = ##f }
 hideTripletNumber = { \override TupletNumber.transparent = ##t }
 triolen      = {
-  #(override-auto-beam-setting '(end * * * *) 1 4)
-  #(override-auto-beam-setting '(end * * * *) 2 4)
-  #(override-auto-beam-setting '(end * * * *) 3 4)
-  #(override-auto-beam-setting '(end * * * *) 4 4)
   \hideTripletNumber
 }
 duolen       = {
-  #(revert-auto-beam-setting '(end * * * *) 1 4)
-  #(revert-auto-beam-setting '(end * * * *) 2 4)
-  #(revert-auto-beam-setting '(end * * * *) 3 4)
-  #(revert-auto-beam-setting '(end * * * *) 4 4)
 }
 
 global = {
@@ -58,10 +50,6 @@ global = {
   \hideBrackets
   \tupletSpan 4
   \override BreathingSign.text = #(make-musicglyph-markup "scripts.caesura.curved")
-  #(override-auto-beam-setting '(end 1 16 * *) 1 4)
-  #(override-auto-beam-setting '(end 1 16 * *) 2 4)
-  #(override-auto-beam-setting '(end 1 16 * *) 3 4)
-  #(override-auto-beam-setting '(end 1 16 * *) 4 4)
 }
 
 #(set-default-paper-size "a4" 'landscape)
@@ -897,10 +885,6 @@ fugaglobal = {
   \hideBrackets
   \tupletSpan 4
   \override BreathingSign.text = #(make-musicglyph-markup "scripts.caesura.curved")
-  #(override-auto-beam-setting '(end 1 16 * *) 1 4)
-  #(override-auto-beam-setting '(end 1 16 * *) 2 4)
-  #(override-auto-beam-setting '(end 1 16 * *) 3 4)
-  #(override-auto-beam-setting '(end 1 16 * *) 4 4)
 }
 
 fugasopran = {

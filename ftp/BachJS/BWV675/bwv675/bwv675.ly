@@ -46,25 +46,9 @@ halsneutral   = { \stemNeutral \tieNeutral \slurNeutral \dotsNeutral }
 staffup       = { \change Staff = "right" }
 staffdown     = { \change Staff = "left" }
 triolen = {
-  #(override-auto-beam-setting '(end * * * *) 1 8)
-  #(override-auto-beam-setting '(end * * * *) 2 8)
-  #(override-auto-beam-setting '(end * * * *) 3 8)
-  #(override-auto-beam-setting '(end * * * *) 4 8)
-  #(override-auto-beam-setting '(end * * * *) 5 8)
-  #(override-auto-beam-setting '(end * * * *) 6 8)
-  #(override-auto-beam-setting '(end * * * *) 7 8)
-  #(override-auto-beam-setting '(end * * * *) 8 8)
 }
 
 duolen = {
-  #(revert-auto-beam-setting '(end * * * *) 1 8)
-  #(revert-auto-beam-setting '(end * * * *) 2 8)
-  #(revert-auto-beam-setting '(end * * * *) 3 8)
-  #(revert-auto-beam-setting '(end * * * *) 4 8)
-  #(revert-auto-beam-setting '(end * * * *) 5 8)
-  #(revert-auto-beam-setting '(end * * * *) 6 8)
-  #(revert-auto-beam-setting '(end * * * *) 7 8)
-  #(revert-auto-beam-setting '(end * * * *) 8 8)
 }
 showTripletNumber = { \override TupletNumber.text = #tuplet-number::calc-denominator-text }
 hideTripletNumber = { \override TupletNumber.text = #"" }

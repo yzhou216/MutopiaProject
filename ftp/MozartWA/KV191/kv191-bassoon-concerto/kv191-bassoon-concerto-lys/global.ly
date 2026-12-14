@@ -12,9 +12,7 @@ globalb = {
   \set Score.skipBars = ##t
   \accidentalStyle modern
   \override MultiMeasureRest.expand-limit = 1
-  #(override-auto-beam-setting '(end 1 16 2 2) 1 4 'Score)
-  #(override-auto-beam-setting '(end 1 16 2 2) 2 4 'Score)
-  #(override-auto-beam-setting '(end 1 16 2 2) 3 4 'Score) \override Score.RehearsalMark.self-alignment-X = #left
+   \override Score.RehearsalMark.self-alignment-X = #left
   \override Score.RehearsalMark.padding = #4  \override Score.RehearsalMark.break-align-symbols = #'(time-signature)
   \mark \markup {\override #'(baseline-skip . 3) \column { "Andante ma Adagio" \small TUTTI }}
 }

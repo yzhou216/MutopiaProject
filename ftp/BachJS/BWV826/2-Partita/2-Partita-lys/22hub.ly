@@ -21,10 +21,6 @@ global =
   \time 2/2
   % The following makes the beaming group on every quarter note,
   % instead of on each whole measure or eigth note or something:
-  #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 1 2 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 1 1 'Staff)
 }
 
 

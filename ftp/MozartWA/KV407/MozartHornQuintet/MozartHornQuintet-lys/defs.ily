@@ -43,10 +43,10 @@ outlineMvtII =
   %These extra rules arent perfect and break some beams would should be left
   %together.
   %
-  %#(override-auto-beam-setting '(end 1 32 * *) 1 8)
-  %#(override-auto-beam-setting '(end 1 32 * *) 2 8)
-  %#(override-auto-beam-setting '(end 1 24 * *) 1 8)
-  %#(override-auto-beam-setting '(end 1 24 * *) 2 8)
+  %
+  %
+  %
+  %
   \time 3/8
   \tempoMark "Andante"
   \repeat volta 2
