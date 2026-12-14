@@ -247,7 +247,7 @@ for file in "${files[@]}"; do
   args+=(--argjson "s_${file%%=*}" "$(stat --format=%s -- "$out/${file#*=}")")
 done
 jq --null-input --sort-keys "${args[@]}" '
-  def h($k): $ARGS.named["h_" + $k] // "";
+  def h(fields): first(fields | $ARGS.named["h_" + .] | select(. != "")) // "";
   def nonempty: with_entries(select(.value != "" and .value != null));
   (h("footer") | capture("Mutopia-(?<y>[0-9]{4})/(?<m>[0-9]{2})/(?<d>[0-9]{2})-(?<id>[0-9]+)") // {}) as $f
   | {
@@ -255,10 +255,10 @@ jq --null-input --sort-keys "${args[@]}" '
       id: ($f.id | if . then tonumber else null end),
       published: (if $f.y then "\($f.y)-\($f.m)-\($f.d)" else null end),
       title: h("title"), subtitle: h("subtitle"), composer: h("composer"),
-      opus: h("opus"), lyricist: ([h("lyricist"), h("poet")] | map(select(. != "")) | first // ""),
+      opus: h("opus"), lyricist: h("lyricist", "poet"),
       instrument: h("instrument"), style: h("style"), source: h("source"),
-      license: ([h("license"), h("licence"), h("copyright")] | map(select(. != "")) | first // ""),
-      date: h("date"), metre: ([h("metre"), h("meter")] | map(select(. != "")) | first // ""),
+      license: h("license", "licence", "copyright"),
+      date: h("date"), metre: h("metre", "meter"),
       arranger: h("arranger"), maintainer: h("maintainer"),
       maintainerEmail: h("maintainerEmail"), maintainerWeb: h("maintainerWeb"),
       moreInfo: h("moreInfo"), lastupdated: h("lastupdated"), footer: h("footer"),
