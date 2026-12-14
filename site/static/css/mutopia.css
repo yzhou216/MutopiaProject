@@ -107,6 +107,11 @@ img.preview {
   border: 1px solid var(--rule);
 }
 
+.description img {
+  max-width: 100%;
+  height: auto;
+}
+
 ul.downloads {
   padding: 0;
   list-style: none;
