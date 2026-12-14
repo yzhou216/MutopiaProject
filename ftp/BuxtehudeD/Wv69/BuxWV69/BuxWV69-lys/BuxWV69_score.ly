@@ -36,7 +36,6 @@ mystaffsize = #16
 \layout{
   \context {
     \Score
-    \override VerticalAlignment.max-stretch = #ly:align-interface::calc-max-stretch
     \override SpacingSpanner.common-shortest-duration = \musicLength 8
   }
   \context {
