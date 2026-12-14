@@ -267,7 +267,8 @@
 ;; Description of a collection as a list of nodes, or #f when it has none.
 ;; sxml->html escapes every string that it writes, so xml->sxml parses the
 ;; HTML fragment of the catalog, which must be well-formed XML, into nodes
-;; that sxml->html writes as elements.
+;; that sxml->html writes as elements.  Its relative links lead to the
+;; files that make copies beside the page.
 (define (collection-description key)
   (let ((html (any (lambda (c) (and (equal? (ref c "key") key) (ref c "description")))
                    collections)))

@@ -65,12 +65,17 @@ not engrave, with their logs in ``build/logs/``, the pieces whose scores
 lack characters, and the composers that have no entry in
 ``datafiles/composers.toml``.
 
-``make site`` builds the website from the metadata of the pieces and the
-data files in ``datafiles/`` with
-`Haunt <https://dthompson.dev/projects/haunt.html>`_ and indexes it for
-search with `Pagefind <https://pagefind.app>`_.  ``make serve`` serves
-``dist/`` on ``http://localhost:8000``, and ``make install prefix=DIR``
-copies it into ``DIR``.  ``make help`` lists the targets and variables.
+``make site`` builds the website from the metadata of the pieces, the
+data files in ``datafiles/``, and the collections in ``collections/``
+with `Haunt <https://dthompson.dev/projects/haunt.html>`_ and indexes it
+for search with `Pagefind <https://pagefind.app>`_.  The page of a
+collection shows the HTML fragment in
+``collections/KEY/collection-info.dat``, whose links lead to the other
+files of ``collections/KEY``, published beside the page with the PDFs
+that ``make books`` engraves from the LilyPond files among them.
+``make serve`` serves ``dist/`` on ``http://localhost:8000``, and
+``make install prefix=DIR`` copies it into ``DIR``.  ``make help`` lists
+the targets and variables.
 
 make engraves a piece again only when its files, LilyPond, or the
 engraving script change, whatever the modification times of the files.

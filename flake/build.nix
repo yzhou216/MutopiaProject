@@ -39,6 +39,7 @@
               [
                 ../Makefile
                 ../build-aux
+                ../collections
                 ../datafiles
                 ../site
                 ../ftp/ftp.mk
