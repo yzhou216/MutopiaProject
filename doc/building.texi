@@ -48,10 +48,19 @@ lack characters, and the composers that have no entry in
 @node Website
 @section Website
 
-@samp{make site} builds the website from the metadata of the pieces and
-the data files in @file{datafiles/} with
+@samp{make site} builds the website from the metadata of the pieces, the
+data files in @file{datafiles/}, and the collections in
+@file{collections/} with
 @uref{https://dthompson.dev/projects/haunt.html, Haunt}, and indexes it
 for search with @uref{https://pagefind.app/, Pagefind}.
+
+The page of a collection shows the HTML fragment in
+@file{collections/@var{key}/collection-info.dat}, which must be
+well-formed XML.  The other files of @file{collections/@var{key}} go
+beside the page, where the relative links of the fragment lead.
+@samp{make books} engraves the LilyPond files among them into PDFs,
+which go there too.
+
 @samp{make serve} serves @file{dist/} on @url{http://localhost:8000},
 and @samp{make install prefix=@var{dir}} copies it into @var{dir}.
 @samp{make help} lists the targets and variables.

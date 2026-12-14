@@ -12,8 +12,8 @@
 # which this one includes, so that make sees one dependency graph:
 #
 #   ftp/ftp.mk     engraving of the pieces into $(DIST)/ftp
-#   site/site.mk   catalog of the pieces and the data files, website, and
-#                  search index
+#   site/site.mk   catalog of the pieces and the data files, books of the
+#                  collections, website, and search index
 #
 # A recipe that takes a long list, such as the metadata files of the
 # pieces, reads it from a file that $(file ...) writes, since a recipe is
