@@ -1,3 +1,4 @@
+\version "2.26.0"
 #(set-default-paper-size "11x17" 'landscape)
 Soprano = {
   % he_leadeth_me.ly
@@ -629,64 +630,48 @@ Soprano = {
   \context GrandStaff <<
     \context Staff = upper <<
       \set Staff.printPartCombineTexts = ##f
-      \partcombine
-      {   #(set-accidental-style 'modern-cautionary) \Soprano }
+      \partCombine
+      {   \accidentalStyle modern-cautionary \Soprano }
       { \Alto}
     >>
     \context Staff = lower <<
       \set Staff.printPartCombineTexts = ##f
       \clef bass
-      \partcombine	{  #(set-accidental-style 'modern-cautionary) \Tenor }
+      \partCombine	{  \accidentalStyle modern-cautionary \Tenor }
       { \Bass }
     >>
   >>
 }
 
 \layout {
-  betweensystemspace = 1\mm
-  between-system-space = 1\mm
   \context {
     \Score
     % defaults
     % (shortest-duration-space . 2.0)
     % (spacing-increment . 1.2)
-    % (base-shortest-duration . ,(ly:make-moment 1 8))
+    % (base-shortest-duration . ,(ly:make-moment 1/8))
     % tighter spacing
-    \override SpacingSpanner #'shortest-duration-space = #2.8
-    \override SpacingSpanner #'spacing-increment = #0.6
-    \override SpacingSpanner #'base-shortest-duration = #(ly:make-moment 1 8)
+    \override SpacingSpanner.shortest-duration-space = #2.8
+    \override SpacingSpanner.spacing-increment = #0.6
+    \override SpacingSpanner.base-shortest-duration = \musicLength 8
     \remove "Bar_number_engraver"
-  }
-  \context {
-    \Staff
-    minimumVerticalExtent = #'(-1 . 1)
   }
 }
 \paper {
-  % Han-wen we love you but wish you would quit changing the grammar
-  % no dashes = 2.4  with-dashes = 2.10
-  firstpagenumber = 2
   first-page-number = 2
-  printfirstpagenumber = ##t
   print-first-page-number = ##t
-  leftmargin = 0.25\in
   left-margin = 0.25\in
-  linewidth = 13.5\in
   line-width = 13.5\in
-  topmargin = .1\in
   top-margin = .1\in
-  headsep = 0\in
-  head-separation = 0\in
-  footsep = 0\in
-  foot-separation = 0\in
-  beforetitlespace = 0\in
-  before-title-space = 0\in
-  aftertitlespace = 0\in
-  after-title-space = 0\in
-  bottommargin=1.25\in
-  bottom-margin=1.25\in
-  betweensystemspace= 15\mm
-  between-system-space= 15\mm
-  betweensystempadding= 2\mm
-  between-system-padding= 2\mm
+  bottom-margin = 1.25\in
+  obsolete-before-title-space = 0\in
+  score-markup-spacing.basic-distance = #(/ obsolete-before-title-space staff-space)
+  obsolete-after-title-space = 0\in
+  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space)
+  obsolete-between-system-space = 15\mm
+  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)
+  obsolete-between-system-padding = 2\mm
+  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
+  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)
 }
