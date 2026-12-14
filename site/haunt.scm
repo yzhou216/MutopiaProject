@@ -21,6 +21,11 @@
              (srfi srfi-26)
              (sxml simple))
 
+;; The catalog and the pages are UTF-8 whatever the locale.  Guile takes the
+;; encoding of the files it opens from the locale, which is C, and so ASCII,
+;; in the sandbox of nix build.
+(fluid-set! %default-port-encoding "UTF-8")
+
 (define (env name default)
   (or (getenv name) default))
 
