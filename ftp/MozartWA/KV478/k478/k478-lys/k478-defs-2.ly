@@ -1,2 +1,7 @@
 \header { piece = "Andante." }
-\midi { \tempo 8 = 100 }
+
+  \midi {
+    \tempo 8 = 100
+    }
+
+
