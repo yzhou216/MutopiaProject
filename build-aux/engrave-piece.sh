@@ -52,6 +52,40 @@ mutopia_fields=(title composer opus poet lyricist instrument style source
   license copyright date metre meter arranger maintainer maintainerEmail
   maintainerWeb moreInfo)
 
+# Scheme that LilyPond evaluates to write the header fields named with
+# --header as text.  It replaces output-scopes, which writes any value with
+# display, so that a markup comes out as (#<procedure ...> ...).  A string
+# is written as it is, a number in decimal, and a markup as markup->string
+# gives it for the metadata of a PDF, with each run of spaces made one.
+# Any other value is left out, such as the music meter = { \tempo 4 = 140 }
+# that LilyPond finds among the variables outside \header.
+header_text=$(
+  cat <<'EOF'
+(module-set!
+ (resolve-module '(lily)) 'output-scopes
+ (lambda (scopes fields basename)
+   (define (text-of value)
+     (cond ((string? value) value)
+           ((number? value) (number->string value))
+           ((markup? value)
+            (string-join
+             (string-tokenize
+              (markup->string value
+                              #:props (headers-property-alist-chain scopes))
+              (char-set-complement char-set:whitespace))
+             " "))
+           (else #f)))
+   (for-each
+    (lambda (field)
+      (let ((text (text-of (ly:modules-lookup scopes field #f))))
+        (if text
+            (call-with-output-file (format #f "~a.~a" basename field)
+              (lambda (port) (display text port))
+              #:encoding "UTF-8"))))
+    fields)))
+EOF
+)
+
 # LilyPond files of the piece, without hidden and backup files
 sources_under() {
   find "$1" -type f \( -name '*.ly' -o -name '*.ily' -o -name '*.lyi' \) ! -name '.*' | sort
@@ -153,7 +187,7 @@ if ((${#entries[@]} == 0)); then
   status=failed
 fi
 
-headers=()
+headers=(--evaluate="$header_text")
 for field in "${fields[@]}"; do headers+=(--header="$field"); done
 for field in "${mutopia_fields[@]}"; do headers+=(--header="mutopia${field,,}"); done
 
@@ -216,15 +250,10 @@ if [[ $status == ok ]]; then
   fi
 fi
 
-# Header field of the first entry as LilyPond wrote it, or nothing when it
-# is not text.  LilyPond writes a value of any type with display, and finds
-# a field among the variables outside \header too.  A markup, or music such
-# as meter = { \tempo 4 = 140 }, prints with objects such as
-# #<procedure ...> and #<Prob: Music ...>, and a number prints as text.
+# Header field of the first entry as LilyPond wrote it, or nothing
 header() {
   local file=$work/a4/$first.$1
-  [[ -n $first && -f $file ]] && ! grep --quiet --fixed-strings -- '#<' "$file" &&
-    cat -- "$file"
+  [[ -n $first && -f $file ]] && cat -- "$file"
 }
 
 # Metadata as JSON, with each mutopiaX field in the place of X
