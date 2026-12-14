@@ -104,11 +104,6 @@ convert_tree() {
   done < <(sources_under "$dir")
 }
 
-# Files of a directory whose name matches a pattern, sorted
-files_matching() {
-  find "$1" -maxdepth 1 -type f -name "$2" | LC_ALL=C sort
-}
-
 # One file copied to the output as NAME-SUFFIX, or several zipped into
 # NAME-ZIPSUFFIX, printing the name of what it wrote
 publish() {
@@ -193,7 +188,7 @@ if [[ $status == ok ]]; then
   for midi in "$work"/a4/*.midi; do
     [[ -e $midi ]] && mv -- "$midi" "${midi%.midi}.mid"
   done
-  mapfile -t mids < <(files_matching "$work/a4" '*.mid')
+  mapfile -t mids < <(find "$work/a4" -maxdepth 1 -type f -name '*.mid' | LC_ALL=C sort)
   if ((${#a4[@]} == 0 || ${#let[@]} == 0)); then
     printf 'LilyPond wrote no PDF\n' >>"$log"
     status=failed
