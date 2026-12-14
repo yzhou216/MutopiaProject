@@ -603,4 +603,4 @@ pedal = {
   \midi {
     \tempo 4 = 72
   }
-}y
+}
