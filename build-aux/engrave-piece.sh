@@ -221,10 +221,15 @@ if [[ $status == ok ]]; then
   fi
 fi
 
-# Header field of the first entry as LilyPond wrote it, or nothing
+# Header field of the first entry as LilyPond wrote it, or nothing when it
+# is not text.  LilyPond writes a value of any type with display, and finds
+# a field among the variables outside \header too.  A markup, or music such
+# as meter = { \tempo 4 = 140 }, prints with objects such as
+# #<procedure ...> and #<Prob: Music ...>, and a number prints as text.
 header() {
   local file=$work/a4/$first.$1
-  [[ -n $first && -f $file ]] && cat -- "$file"
+  [[ -n $first && -f $file ]] && ! grep --quiet --fixed-strings -- '#<' "$file" &&
+    cat -- "$file"
 }
 
 # Metadata as JSON, with each mutopiaX field in the place of X
