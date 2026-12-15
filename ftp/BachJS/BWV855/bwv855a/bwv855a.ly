@@ -241,8 +241,6 @@ left =  {
 
 \paper {
   obsolete-between-system-padding = 1\mm  system-system-spacing.padding = #(/ obsolete-between-system-padding staff-space)  score-system-spacing.padding = #(/ obsolete-between-system-padding staff-space) obsolete-between-system-space = 1\mm  system-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space)  score-system-spacing.basic-distance = #(/ obsolete-between-system-space staff-space) ragged-last-bottom = ##f obsolete-after-title-space = 0.5\mm  markup-system-spacing.basic-distance = #(/ obsolete-after-title-space staff-space) obsolete-between-title-space = 0.2\mm  markup-markup-spacing.basic-distance = #(/ obsolete-between-title-space staff-space) indent = 0\mm print-page-number = ##t
-  #(if (equal? paper-width (* 8.5 in)) (define system-count 13))
-  #(if (equal? paper-width (* 210 mm)) (define system-count 14))
 }
 
 \score {
