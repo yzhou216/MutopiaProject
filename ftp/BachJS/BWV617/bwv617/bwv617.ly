@@ -141,10 +141,6 @@ tenor = {
   \new Voice \relative h' {
     \global
     %\time 6,6,6,6 24/16
-    #(override-auto-beam-setting '(end * * * *) 6 16)
-    #(override-auto-beam-setting '(end * * * *) 12 16)
-    #(override-auto-beam-setting '(end * * * *) 18 16)
-    #(override-auto-beam-setting '(end * * * *) 24 16)
     r16 h a gis a e c f e d e c \clef "bass" a d c h c a e h' a gis a dis,
     \repeat volta 2 {
       gis a h c d e a, h c d e f \clef "treble" h, c d e f g c, d e f g a
@@ -200,10 +196,6 @@ pedal = {
   \clef "bass"
   \relative a {
     \time 3,3,3,3 12/8
-    #(override-auto-beam-setting '(end * * * *) 6 16)
-    #(override-auto-beam-setting '(end * * * *) 12 16)
-    #(override-auto-beam-setting '(end * * * *) 18 16)
-    #(override-auto-beam-setting '(end * * * *) 24 16)
     a8 a, a'~ a a, a'~ a a, a'~ a a, a'
     \repeat volta 2 {
       e gis e a a, a' g h g c c, c'

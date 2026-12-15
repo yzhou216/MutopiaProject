@@ -107,14 +107,6 @@ alt = {
 tenor = {
   \new Voice \relative d' {
     \global
-    #(override-auto-beam-setting '(end * * * *) 1 8)
-    #(override-auto-beam-setting '(end * * * *) 2 8)
-    #(override-auto-beam-setting '(end * * * *) 3 8)
-    #(override-auto-beam-setting '(end * * * *) 4 8)
-    #(override-auto-beam-setting '(end * * * *) 5 8)
-    #(override-auto-beam-setting '(end * * * *) 6 8)
-    #(override-auto-beam-setting '(end * * * *) 7 8)
-    #(override-auto-beam-setting '(end * * * *) 8 8)
     \tupletSpan 8
     \override TupletBracket.bracket-visibility = ##f
     \tupletUp

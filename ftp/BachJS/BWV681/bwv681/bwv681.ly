@@ -22,19 +22,12 @@
 }
 
 \include "deutsch.ly"
-revAutoBeam = {
-  #(revert-auto-beam-setting '(end 1 32 4 4) 1 8)
-  #(revert-auto-beam-setting '(end 1 32 4 4) 3 8)
-  #(revert-auto-beam-setting '(end 1 32 4 4) 5 8)
-  #(revert-auto-beam-setting '(end 1 32 4 4) 7 8)
-}
 
 global = {
   \key h \minor
   \time 4/4
   \accidentalStyle default
   \override Score.MetronomeMark.transparent = ##t
-  \revAutoBeam
 }
 
 \paper {
@@ -141,7 +134,7 @@ bass = {
     >>
     e8. fis16 g8. a16 h8. a16 <<
       \new Voice {
-        \revAutoBeam \halsup h8. a16~
+        \halsup h8. a16~
         a8~ a32 a gis fis gis8~ gis32 e fis gis a8~ a32 gis! a h c8. c16
         c8( h) c4\rest
       }

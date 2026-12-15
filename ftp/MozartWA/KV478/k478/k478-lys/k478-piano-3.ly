@@ -7,8 +7,6 @@ pianoRightPartIII = \relative b' {
   \tupletSpan 4
   \partial 4
 
-  #(override-auto-beam-setting '(end 1 16 * *) 1 4 'Staff)
-
   b8-. c-.
   | cis( d e d) d4 d
   | g( c,!2 b4)

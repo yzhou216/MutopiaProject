@@ -146,20 +146,8 @@ AxpianoVorsicht = \accidentalStyle piano-cautionary
 VollRatio = \once\override Slur.ratio = #'1
 %
 %Triole = #(override-auto-beam-setting '(end * * 2 3) 1 8)
-DreiZweiBalken = \set Staff.beatLength = \musicLength 32
-SechzehntelBalken = \set Staff.beatLength = \musicLength 16
-AchtelBalken = \set Staff.beatLength = \musicLength 8
-ViertelBalken = {
-  #(override-auto-beam-setting '(end * * * *) 1 4 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 1 2 'Staff)
-  #(override-auto-beam-setting '(end * * * *) 3 4 'Staff)
-}
 %
 %ViertelBalken = \set Staff.beatLength = \musicLength 4
-ViertelPunktBalken = \set Staff.beatLength = \musicLength 4.
-HalbeBalken = \set Staff.beatLength = \musicLength 2
-HalbePunktBalken = \set Staff.beatLength = \musicLength 2.
-GanzeBalken = \set Staff.beatLength = \musicLength 1
 %
 TriolenZahlOben = \override TupletBracket.direction = #1
 TriolenZahlUnten = \override TupletBracket.direction = #-1

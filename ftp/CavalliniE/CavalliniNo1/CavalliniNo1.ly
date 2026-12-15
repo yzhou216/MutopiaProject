@@ -17,7 +17,6 @@
 #(set-global-staff-size 17)
 
 ECCapriceOne = \relative c'' {
-  #(override-auto-beam-setting '(end 1 8 2 4) 4 8)
 
   a4.-.\mark \markup{Allegro mosso} b8-. | c8-. d-. e-. f-. | e4-. a-. | b4( e,) |
   e'4.-. c8-. | a8( b) e,4-. | a4.-. b8( | c8 a e) c-. |
@@ -72,7 +71,6 @@ ECCapriceOne = \relative c'' {
       \clef treble
       \time 2/4
       \key c \major
-      \set beatLength = \musicLength 8*4
       \set Staff.midiInstrument = "clarinet"
       \override Staff.VerticalAxisGroup.minimum-Y-extent = #'(-2 . 2)
       \ECCapriceOne

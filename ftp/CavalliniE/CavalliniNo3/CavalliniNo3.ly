@@ -16,7 +16,6 @@
 
 ECCapriceThree = \relative c' {
   \key c \minor
-  #(override-auto-beam-setting '(end 1 8 4 4) 4 8)
 
   c8-.\<\mark \markup{Agitato} ees( g) b c-.\> d( ees) g,-.\! |
   c,8-. ees( g) b-. c-. d( ees) g,-. | b,8-. g'( b) c-. d-. ees( f) g,-. | \break
@@ -89,7 +88,6 @@ ECCapriceThree = \relative c' {
     \new Staff {
       \clef treble
       \time 4/4
-      \set beatLength = \musicLength 8*4
       \set Staff.midiInstrument = "clarinet"
       \ECCapriceThree
     }
