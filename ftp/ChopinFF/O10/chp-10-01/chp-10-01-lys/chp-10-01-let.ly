@@ -1741,7 +1741,7 @@ rechts = \context Staff \relative c'{
   #(Text .3 -1.2 #t)
   d%N
   -5%F
-  -\deprecatedcresc
+  -\cresc
   b%N
   -1%F
   f'%N
@@ -2156,7 +2156,7 @@ rechts = \context Staff \relative c'{
   % ---- 3. Gruppe:
   a%N
   -2%F
-  -\deprecatedcresc
+  -\cresc
   c%N
   -3%F
   g'%N
@@ -2400,7 +2400,7 @@ rechts = \context Staff \relative c'{
   e%N
   -5%F
   _5%F2
-  -\deprecateddim
+  -\dim
   gis,%N
   -3%F
   _2%F2
@@ -3284,7 +3284,7 @@ rechts = \context Staff \relative c'{
   #(Text 0 -1.3 #t)
   e%N
   -5%F
-  -\deprecatedcresc
+  -\cresc
   c%N
   -1%F
   g'%N
@@ -3593,7 +3593,7 @@ rechts = \context Staff \relative c'{
   #(Text 0 -2.1 #t)
   h%N
   -5%F
-  -\deprecateddim
+  -\dim
   f%N
   %-X%F
   d%N
@@ -4095,7 +4095,7 @@ MIDIrechts = \context Staff \relative c'{
   % ============================================= % MIDIrechts Takt 33:
   r b f' as
   \once\override Beam.positions = #'(1.1 . 3)
-  \rauf d -\deprecatedcresc b f' as
+  \rauf d -\cresc b f' as
   d b f' as
   \ACHTan d b f' as
   % ============================================= % MIDIrechts Takt 34:
@@ -4145,7 +4145,7 @@ MIDIrechts = \context Staff \relative c'{
   % ============================================= % MIDIrechts Takt 42:
   g d h e,
   g d h e,
-  a -\deprecatedcresc c g' e
+  a -\cresc c g' e
   a c g' e
   % ============================================= % MIDIrechts Takt 43:
   f c a d,
@@ -4176,7 +4176,7 @@ MIDIrechts = \context Staff \relative c'{
   \ACHTan e' h e gis
   % ============================================= % MIDIrechts Takt 48:
   e' gis, e h
-  \ACHTaus e -\deprecateddim gis, e h
+  \ACHTaus e -\dim gis, e h
   e gis, e h
   %\once\override Beam.positions = #'(12.3 . 9.3)
   f'!  h, g!  d
@@ -4298,7 +4298,7 @@ MIDIrechts = \context Staff \relative c'{
   \stemNeutral f h, \runter g d
   % ============================================= % MIDIrechts Takt 69:
   \stemUp r c g' c
-  \rauf e -\deprecatedcresc c g' c
+  \rauf e -\cresc c g' c
   e c b' c
   g' c, b e,
   % ============================================= % MIDIrechts Takt 70:
@@ -4335,7 +4335,7 @@ MIDIrechts = \context Staff \relative c'{
   \ACHTan c' f, d as
   % ============================================= % MIDIrechts Takt 76:
   h' f d g, \ACHTaus
-  h -\deprecateddim f d g,
+  h -\dim f d g,
   %\once\override Beam.positions = #'(14.8 . 11.8)
   \stemUp h f d g,
   %\stemUp h f d \runter g,
