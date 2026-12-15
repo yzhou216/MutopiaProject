@@ -8,31 +8,31 @@ MvtIV = "Finale"
 
 % tremolo functions
 #(define (tremolo-repeat-count dur music)
-   (let* ((elements (ly:music-property music 'elements))
-          (music-dur (ly:music-property (car elements) 'duration))
-          (length (ly:duration-log music-dur))
-          (dots (ly:duration-dot-count music-dur))
-          (beats (* (- 2 (/ 1 (expt 2 dots))) (/ 4 (expt 2 length)))))
-     (* beats (/ dur 4))))
+   (* dur (ly:moment-main (ly:music-length music))))
 
+% The repeated note or chord takes the duration of one stroke, as in
+% \repeat tremolo.
 #(define (make-tremolo dur music)
-   (make-music
-    'TremoloRepeatedMusic
-    'elements
-    '()
-    'repeat-count
-    (tremolo-repeat-count dur music)
-    'element
-    music))
+   (let ((body (ly:music-deep-copy music)))
+     (for-each
+      (lambda (note)
+        (set! (ly:music-property note 'duration)
+              (ly:make-duration (ly:intlog2 dur))))
+      (extract-named-music body 'NoteEvent))
+     (make-music
+      'TremoloRepeatedMusic
+      'repeat-count
+      (tremolo-repeat-count dur music)
+      'element
+      body)))
 
 #(define (tremoloize dur music)
-   (if (eq? (ly:music-property music 'name) 'EventChord)
-       (make-tremolo dur music)
-       music))
+   (and (memq (ly:music-property music 'name) '(EventChord NoteEvent))
+        (make-tremolo dur music)))
 
 %dur is 8, 16, 32, etc.
 tremolos = #(define-music-function (dur mus) (integer? ly:music?)
-              (music-map (lambda (x) (tremoloize dur x)) mus))
+              (map-some-music (lambda (x) (tremoloize dur x)) mus))
 
 #(define (unfold-tremolos mus)
    (if (eq? (ly:music-property mus 'name) 'TremoloRepeatedMusic)
